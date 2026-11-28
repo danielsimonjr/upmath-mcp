@@ -1,5 +1,10 @@
 import { build } from "esbuild";
 import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+// The one default for the committed bundle path. The content check imports it.
+export const DEFAULT_OUTFILE = "bundle/index.mjs";
 
 // Version injected at build time. serverInfo used to carry a hardcoded literal, so the
 // running server reported a stale number regardless of the manifests - and serverInfo is
@@ -20,17 +25,25 @@ const banner =
 // esbuild compiles the TypeScript itself, so this does not depend on `bun run build`
 // having run first -- one less ordering rule to remember.
 // so the plugin runs with no node_modules present at the plugin root.
-await build({
-  entryPoints: ["src/index.ts"],
-  bundle: true,
-  platform: "node",
-  target: "node20",
-  format: "esm",
-  banner: { js: banner },
-  outfile: "bundle/index.mjs",
-  // Compile-time version: serverInfo was a hardcoded literal, so it reported a stale
-  // number no matter what the manifests said - the one version a client can see, lying.
-  define: { __PKG_VERSION__: JSON.stringify(__pkg.version) },
-  logLevel: "warning",
-});
-console.log("bundled -> bundle/index.mjs");
+export async function buildBundle(outfile = DEFAULT_OUTFILE) {
+  await build({
+    entryPoints: ["src/index.ts"],
+    bundle: true,
+    platform: "node",
+    target: "node20",
+    format: "esm",
+    banner: { js: banner },
+    outfile,
+    // Compile-time version: serverInfo was a hardcoded literal, so it reported a stale
+    // number no matter what the manifests said - the one version a client can see, lying.
+    define: { __PKG_VERSION__: JSON.stringify(__pkg.version) },
+    logLevel: "warning",
+  });
+}
+
+// Run as a script: `node scripts/bundle.mjs [outfile]`. Importing this module does not build.
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const outfile = process.argv[2] ?? DEFAULT_OUTFILE;
+  await buildBundle(outfile);
+  console.log(`bundled -> ${outfile}`);
+}

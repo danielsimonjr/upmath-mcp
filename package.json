@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "bun run build && node scripts/smoke.mjs",
     "bundle": "node scripts/bundle.mjs",
-    "prepublishOnly": "bun run build"
+    "prepublishOnly": "bun run build",
+    "check:bundle-content": "node scripts/check-bundle-content.mjs"
   },
   "keywords": [
     "mcp",
