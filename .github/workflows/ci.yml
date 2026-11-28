@@ -41,9 +41,8 @@ jobs:
       - run: bun run build
       - run: bun run test
       # Rebuilds bundle/index.mjs into a temp folder and fails on any byte difference.
-      # Windows only: the committed bytes come from a Windows build; the Linux leg is unproven.
+      # The check runs on every OS of the matrix.
       - name: Bundle content check (committed bundle equals a fresh build)
-        if: matrix.os == 'windows-latest'
         run: bun run check:bundle-content
 
       # Production runtime is NODE; Bun is the dev toolchain. Every step above runs under

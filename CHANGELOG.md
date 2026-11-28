@@ -20,6 +20,10 @@ All notable changes to the UpMath MCP server. Format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **The bundle content check runs on every CI OS.** The `Bundle content check` step in `.github/workflows/ci.yml` no longer gates on `windows-latest`, so the Ubuntu leg also compares the committed `bundle/index.mjs` with a fresh build.
+
 ### Added
 
 - **CI now proves the committed `bundle/index.mjs` equals a fresh build.** `scripts/check-bundle-content.mjs`
