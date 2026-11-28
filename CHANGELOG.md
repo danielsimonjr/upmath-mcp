@@ -20,6 +20,12 @@ All notable changes to the UpMath MCP server. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- **CI now proves the committed `bundle/index.mjs` equals a fresh build.** `scripts/check-bundle-content.mjs`
+  (`bun run check:bundle-content`) rebuilds into a temp folder and compares bytes; `bundle/index.mjs -text`
+  in `.gitattributes` stops Windows line-ending conversion; the Windows CI leg runs the check.
+
 ### Fixed
 
 - **Removed the dead root `bun` Dependabot entry.** No dependency-update ecosystem works on a
