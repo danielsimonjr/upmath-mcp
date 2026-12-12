@@ -20,6 +20,10 @@ All notable changes to the UpMath MCP server. Format follows
 
 ## [Unreleased]
 
+### Security
+
+- Lockfile refresh clears the high and critical advisories reported by `bun audit` (10 packages incl. cross-spawn, fast-uri, proxy-addr, zod). No dependency range and no source file changed; the committed plugin bundle is rebuilt from the updated lockfile.
+
 ### Changed
 
 - **The bundle content check runs on every CI OS.** The `Bundle content check` step in `.github/workflows/ci.yml` no longer gates on `windows-latest`, so the Ubuntu leg also compares the committed `bundle/index.mjs` with a fresh build.
