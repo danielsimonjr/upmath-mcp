@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
     "Self-hosted Renovate config for a repository that commits a build bundle. GitHub Actions updates stay with Dependabot (see .github/dependabot.yml).",
-    "Runtime dependencies and the lock file stay with a human: a change to either changes the committed bundle, and Renovate cannot rebuild it. Lock file maintenance is off for the same reason."
+    "Runtime dependencies, the overrides and resolutions pins, and the lock file stay with a human: a change to any of them changes the committed bundle, and Renovate cannot rebuild it. Lock file maintenance is off for the same reason."
   ],
   "extends": ["config:recommended"],
   "timezone": "America/Chicago",
@@ -15,7 +15,13 @@
   "packageRules": [
     {
       "description": "A committed bundle changes with a runtime dependency, and Renovate cannot rebuild it: a human changes these",
-      "matchDepTypes": ["dependencies", "optionalDependencies", "peerDependencies"],
+      "matchDepTypes": [
+        "dependencies",
+        "optionalDependencies",
+        "peerDependencies",
+        "overrides",
+        "resolutions"
+      ],
       "enabled": false
     },
     {
