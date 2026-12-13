@@ -1,0 +1,56 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Self-hosted Renovate config for a repository that commits a build bundle. GitHub Actions updates stay with Dependabot (see .github/dependabot.yml).",
+    "Runtime dependencies and the lock file stay with a human: a change to either changes the committed bundle, and Renovate cannot rebuild it. Lock file maintenance is off for the same reason."
+  ],
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "America/Chicago",
+  "prHourlyLimit": 1,
+  "prConcurrentLimit": 1,
+  "github-actions": {
+    "enabled": false
+  },
+  "lockFileMaintenance": {
+    "enabled": false
+  },
+  "packageRules": [
+    {
+      "description": "A committed bundle changes with a runtime dependency, and Renovate cannot rebuild it: a human changes these",
+      "matchDepTypes": [
+        "dependencies",
+        "optionalDependencies",
+        "peerDependencies"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "The bundler and the dev dependencies that the source imports change the bundle: a human changes these",
+      "matchPackageNames": [
+        "esbuild"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Group non-major dev dependencies into one PR",
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "dev dependencies"
+    },
+    {
+      "description": "Do not bump engines or the packageManager pin automatically",
+      "matchDepTypes": [
+        "engines",
+        "packageManager"
+      ],
+      "enabled": false
+    }
+  ]
+}
